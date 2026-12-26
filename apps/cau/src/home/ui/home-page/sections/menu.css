@@ -1,0 +1,94 @@
+@layer components {
+  .menu-track {
+    position: relative;
+    color: var(--color-carton-ink);
+    background: var(--color-kraft) repeating-linear-gradient(90deg, transparent 0 7px, rgb(42 26 14 / 0.035) 7px 8px);
+  }
+
+  .menu-stage {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 6rem 1.25rem 4rem;
+    overflow: clip;
+
+    @media (width >= 64rem) {
+      grid-template-columns: 1.1fr 1fr;
+      padding-inline: 2rem;
+    }
+  }
+
+  @variant scroll-motion {
+    .menu-track .box {
+      view-timeline: --menu block;
+    }
+
+    .menu-track .box-body {
+      animation: box-turns linear both;
+      animation-timeline: --menu;
+      animation-range: cover 5% cover 58%;
+    }
+
+    .menu-track .box-lid {
+      animation: lid-opens linear both;
+      animation-timeline: --menu;
+      animation-range: cover 25% cover 58%;
+    }
+
+    .menu-track .box-pizza {
+      animation: pizza-peeks linear both;
+      animation-timeline: --menu;
+      animation-range: cover 25% cover 100%;
+    }
+
+    @media (width >= 64rem) {
+      .menu-track {
+        height: 240lvh;
+        view-timeline: --menu block;
+
+        .box {
+          --size: min(32rem, 40vw, 44svh);
+          view-timeline: none;
+        }
+
+        .box-body {
+          animation-range: entry 30% contain 65%;
+        }
+
+        .box-lid {
+          animation-range: contain 0% contain 65%;
+        }
+
+        .box-pizza {
+          animation-range: contain 20% contain 100%;
+        }
+      }
+
+      .menu-stage {
+        position: sticky;
+        top: 0;
+        align-content: center;
+        height: 100lvh;
+        padding-block: 5rem;
+      }
+    }
+  }
+}
+
+/* Closed, the box sits where the open lid will go, so there is never a gap */
+@keyframes box-turns {
+  from {
+    transform: translateY(-34%) rotateX(12deg) rotateZ(-20deg) scale(0.88);
+  }
+}
+
+@keyframes pizza-peeks {
+  from {
+    rotate: -50deg;
+  }
+  to {
+    rotate: 40deg;
+  }
+}

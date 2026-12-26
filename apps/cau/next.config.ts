@@ -1,10 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  // Catalan is the primary language. Temporary, so browsers don't remember it for good.
+  redirects: async () => [{ source: "/", destination: "/ca", permanent: false }],
   turbopack: {
     rules: {
       "*.css": {

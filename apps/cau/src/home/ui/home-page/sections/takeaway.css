@@ -1,0 +1,34 @@
+@layer components {
+  .takeaway-band {
+    padding-block: 5rem 6rem;
+    overflow: clip;
+    background: #b8301f;
+  }
+
+  .takeaway-words {
+    display: flex;
+    gap: 0.35em;
+    width: max-content;
+    color: var(--color-cream);
+    font: 700 clamp(7rem, 22vw, 20rem) / 0.95 var(--font-display);
+    white-space: nowrap;
+
+    > [aria-hidden] {
+      color: #d95a3a;
+    }
+
+    @variant scroll-motion {
+      animation: words-slide linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes words-slide {
+  from {
+    transform: translateX(20vw);
+  }
+  to {
+    transform: translateX(-16%);
+  }
+}

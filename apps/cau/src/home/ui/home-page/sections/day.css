@@ -1,0 +1,218 @@
+@layer components {
+  .day-track {
+    position: relative;
+  }
+
+  .day-stage {
+    position: relative;
+    overflow: clip;
+  }
+
+  .day-sky {
+    position: relative;
+    height: 80svh;
+    overflow: clip;
+    background: var(--color-gold);
+  }
+
+  .sun {
+    --size: min(112vw, 76svh);
+    position: absolute;
+    top: 7svh;
+    left: calc(50% - var(--size) / 2);
+    width: var(--size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fde6ae;
+  }
+
+  .ridge {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .day-parts {
+    display: grid;
+    gap: 3rem;
+    padding: 4rem 1.25rem;
+    text-align: center;
+
+    @media (width >= 64rem) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @variant scroll-motion {
+    .day-track {
+      height: 340lvh;
+      view-timeline: --day block;
+    }
+
+    .day-stage {
+      position: sticky;
+      top: 0;
+      height: 100lvh;
+    }
+
+    .day-sky {
+      height: 100%;
+      animation: sky-changes linear both;
+      animation-timeline: --day;
+      animation-range: contain;
+    }
+
+    .sun {
+      animation: sun-rises-and-sets linear both;
+      animation-timeline: --day;
+      animation-range: contain;
+    }
+
+    .ridge {
+      animation: ridge-drifts linear both;
+      animation-timeline: --day;
+      animation-range: cover;
+    }
+
+    .ridge-1 {
+      --drift: 3%;
+    }
+
+    .ridge-2 {
+      --drift: 7%;
+    }
+
+    .ridge-3 {
+      --drift: 12%;
+    }
+
+    .village {
+      --drift: 18%;
+    }
+
+    .village-lights {
+      animation: windows-light linear both;
+      animation-timeline: --day;
+      animation-range: contain;
+    }
+
+    .day-parts {
+      position: absolute;
+      inset: 0;
+      display: block;
+      padding: 0;
+    }
+
+    .day-morning,
+    .day-evening {
+      position: absolute;
+      inset: 14svh 1.25rem auto;
+      animation: part-passes linear both;
+      animation-timeline: --day;
+    }
+
+    .day-morning {
+      color: var(--color-wine-900);
+      animation-range: contain 20% contain 60%;
+    }
+
+    .day-evening {
+      animation-name: part-stays;
+      animation-range: contain 70% contain 86%;
+    }
+  }
+}
+
+@keyframes sky-changes {
+  0% {
+    background: #1f0a14;
+  }
+  12% {
+    background: #7a1f24;
+  }
+  22% {
+    background: #ec8a3c;
+  }
+  34%,
+  50% {
+    background: #f7c65c;
+  }
+  62% {
+    background: #ea7a36;
+  }
+  72% {
+    background: #8c1f22;
+  }
+  88%,
+  100% {
+    background: #1f0a14;
+  }
+}
+
+@keyframes sun-rises-and-sets {
+  0% {
+    background: #e0452b;
+    translate: 0 90svh;
+  }
+  26% {
+    background: #fde6ae;
+    translate: 0 0;
+  }
+  50% {
+    background: #fde6ae;
+    translate: 0 0;
+  }
+  76%,
+  100% {
+    background: #d8402a;
+    translate: 0 90svh;
+  }
+}
+
+@keyframes ridge-drifts {
+  from {
+    translate: 0 var(--drift);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes windows-light {
+  0%,
+  10% {
+    opacity: 1;
+  }
+  24%,
+  64% {
+    opacity: 0;
+  }
+  80%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes part-passes {
+  0% {
+    opacity: 0;
+    translate: 0 4rem;
+  }
+  20%,
+  82% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -4rem;
+  }
+}
+
+@keyframes part-stays {
+  from {
+    opacity: 0;
+    translate: 0 4rem;
+  }
+}

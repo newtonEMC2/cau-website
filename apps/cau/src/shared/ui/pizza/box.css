@@ -1,0 +1,98 @@
+@layer components {
+  .box {
+    --size: min(30rem, 78vw, 62svh);
+    display: grid;
+    place-items: center;
+    padding-top: calc(var(--size) * 0.72);
+    perspective: 1600px;
+  }
+
+  .box-body {
+    position: relative;
+    width: var(--size);
+    aspect-ratio: 1;
+    transform-style: preserve-3d;
+    transform: rotateX(38deg);
+  }
+
+  .box-base,
+  .box-lid,
+  .box-lid-inside,
+  .box-lid-outside {
+    position: absolute;
+    inset: 0;
+  }
+
+  .box-base {
+    padding: 5%;
+    background: #c1986a;
+    box-shadow: inset 0 0 0 0.75rem #b38a5d;
+    color: var(--color-carton-ink);
+  }
+
+  .box-pizza {
+    width: 100%;
+  }
+
+  .box-front {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 2.5rem;
+    background: #a87b4f;
+    transform: rotateX(-90deg);
+    transform-origin: top;
+  }
+
+  .box-lid {
+    transform-style: preserve-3d;
+    transform: rotateX(112deg);
+    transform-origin: top;
+  }
+
+  .box-lid-inside,
+  .box-lid-outside {
+    display: grid;
+    place-items: center;
+    background: #dcb88d;
+    backface-visibility: hidden;
+  }
+
+  .box-lid-inside {
+    background: #c9a071;
+    transform: rotateX(180deg);
+  }
+
+  .box-seal {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    width: 82%;
+    aspect-ratio: 1;
+    border: calc(var(--size) * 0.022) solid var(--color-tomato);
+    border-radius: 50%;
+    color: var(--color-tomato);
+    font: 700 calc(var(--size) * 0.31) / 0.72 var(--font-display);
+  }
+
+  .box-seal-small {
+    font-size: 0.5em;
+  }
+
+  .box-seal-slogan {
+    margin-top: 0.9em;
+    font: 700 0.18em / 1 var(--font-sans);
+  }
+
+  /* On the takeaway page it opens once, by itself */
+  .box-opens-on-load .box-lid {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: lid-opens 1.4s 0.35s cubic-bezier(0.5, 0, 0.15, 1) backwards;
+    }
+  }
+}
+
+@keyframes lid-opens {
+  from {
+    transform: rotateX(0deg) translateZ(1px);
+  }
+}

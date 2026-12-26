@@ -1,0 +1,264 @@
+@layer components {
+  .builder-track {
+    position: relative;
+    background: var(--color-tomato);
+  }
+
+  .builder-stage {
+    position: relative;
+    display: grid;
+    gap: 3rem;
+    padding: 5rem 1.25rem;
+    overflow: clip;
+  }
+
+  .builder-title {
+    font: 700 clamp(2.25rem, 5vw, 4rem) / 0.9 var(--font-display);
+  }
+
+  .builder-steps {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .builder-step {
+    @media (width < 64rem) {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      column-gap: 0.5rem;
+      align-content: start;
+    }
+  }
+
+  .builder-count {
+    display: block;
+    margin-bottom: 0.08em;
+    color: var(--color-gold);
+    font: 700 10.5rem / 0.72 var(--font-display);
+    font-variant-numeric: lining-nums;
+
+    @media (width >= 64rem) {
+      margin-bottom: 0.02em;
+      font-size: min(34vw, 62svh);
+    }
+  }
+
+  .builder-pizza {
+    position: relative;
+    align-self: center;
+    width: min(90vw, 40rem);
+    margin: 2rem auto;
+  }
+
+  @media (width >= 64rem) {
+    .builder-stage {
+      grid-template-columns: 1fr 1fr;
+      padding-inline: var(--edge);
+    }
+
+    .builder-title {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @variant scroll-motion {
+    .builder-track {
+      height: 520lvh;
+      view-timeline: --builder block;
+      animation: four-seasons linear both;
+      animation-timeline: --builder;
+      animation-range: contain;
+    }
+
+    .builder-stage {
+      position: sticky;
+      top: 0;
+      display: block;
+      height: 100lvh;
+      padding: 0;
+    }
+
+    .builder-title {
+      position: absolute;
+      top: 5.75rem;
+      left: var(--edge);
+    }
+
+    .builder-steps {
+      position: absolute;
+      inset: 9.5rem 1.25rem auto var(--edge);
+      display: block;
+    }
+
+    /* All steps share one spot and take turns: one every fifth of the way */
+    .builder-step {
+      position: absolute;
+      inset: 0 0 auto;
+      animation: step-passes linear both;
+      animation-timeline: --builder;
+      animation-range: contain calc(var(--step) * 20%) contain calc(var(--step) * 20% + 20%);
+
+      &:first-child {
+        animation-name: step-goes;
+      }
+
+      &:last-child {
+        animation-name: step-stays;
+      }
+    }
+
+    .builder-pizza {
+      position: absolute;
+      top: max(21rem, 47svh);
+      left: 50%;
+      width: min(112vw, 62svh);
+      margin: 0;
+      translate: -50% 0;
+    }
+
+    .builder-pizza-turn {
+      animation: pizza-turns linear both;
+      animation-timeline: --builder;
+      animation-range: cover;
+    }
+
+    .builder-pizza {
+      .pizza-dough,
+      .pizza-sauce,
+      .pizza-cheese,
+      .pizza-herbs {
+        animation: layer-spreads linear both;
+        animation-timeline: --builder;
+      }
+
+      .pizza-dough {
+        animation-range: entry 40% entry 100%;
+      }
+
+      .pizza-sauce {
+        animation-range: contain 0% contain 6%;
+      }
+
+      .pizza-cheese {
+        animation-range: contain 5% contain 11%;
+      }
+
+      .pizza-herbs {
+        animation-range: contain 10% contain 15%;
+      }
+
+      .pizza-piece {
+        --start: calc(18% + var(--kind) * 20% + var(--order) * 0.7%);
+        animation: piece-lands linear both;
+        animation-timeline: --builder;
+        animation-range: contain var(--start) contain calc(var(--start) + 9%);
+      }
+    }
+
+    @media (width >= 64rem) {
+      .builder-title {
+        top: 7rem;
+      }
+
+      .builder-steps {
+        top: 13rem;
+      }
+
+      .builder-pizza {
+        top: 50%;
+        left: 68%;
+        width: min(56vw, 88svh);
+        translate: -50% -48%;
+      }
+    }
+  }
+}
+
+@keyframes four-seasons {
+  0%,
+  16% {
+    background: var(--color-tomato);
+  }
+  22%,
+  36% {
+    background: #4c5a27;
+  }
+  42%,
+  56% {
+    background: #74295a;
+  }
+  62%,
+  76% {
+    background: #1f1420;
+  }
+  82%,
+  100% {
+    background: #7d3f16;
+  }
+}
+
+@keyframes step-passes {
+  0% {
+    opacity: 0;
+    translate: 0 5rem;
+  }
+  18%,
+  84% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -5rem;
+  }
+}
+
+@keyframes step-goes {
+  84% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -5rem;
+  }
+}
+
+@keyframes step-stays {
+  0% {
+    opacity: 0;
+    translate: 0 5rem;
+  }
+  18% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes pizza-turns {
+  to {
+    rotate: 200deg;
+  }
+}
+
+@keyframes layer-spreads {
+  from {
+    opacity: 0;
+    scale: 0.1;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@keyframes piece-lands {
+  from {
+    opacity: 0;
+    translate: calc(-50% + var(--from-x) * 75vmax) calc(-50% + var(--from-y) * 75vmax);
+    rotate: calc(var(--turn) + 260deg);
+    scale: 2.4;
+  }
+  12% {
+    opacity: 1;
+  }
+}

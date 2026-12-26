@@ -1,0 +1,134 @@
+@layer components {
+  .parade-track {
+    position: relative;
+    background: var(--color-cream);
+    color: var(--color-wine-900);
+  }
+
+  .parade-stage {
+    --pizza: min(46svh, 74vw);
+    --ground: min(6.5rem, 13svh);
+    position: relative;
+    overflow: clip;
+
+    /* On phones the ground has to show above the bottom bar */
+    @media (width < 48rem) {
+      --ground: 6.5rem;
+    }
+  }
+
+  .parade-row {
+    display: flex;
+    align-items: end;
+    width: 100%;
+    height: 100svh;
+    min-height: 32rem;
+    padding-bottom: var(--ground);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .parade-intro,
+  .parade-outro {
+    flex: none;
+    align-self: center;
+    padding-inline: var(--edge) 8vw;
+  }
+
+  .parade-intro {
+    width: min(100vw, 56rem);
+  }
+
+  .parade-item {
+    position: relative;
+    display: grid;
+    flex: none;
+    justify-items: center;
+    min-width: min(100vw, 42rem);
+    padding-inline: 5vw;
+    scroll-snap-align: center;
+  }
+
+  .parade-label {
+    margin-bottom: 1.25rem;
+    text-align: center;
+  }
+
+  .parade-name {
+    color: var(--color-ember);
+    font: 700 min(26vw, 21svh) / 0.78 var(--font-display);
+    white-space: nowrap;
+
+    /* "Piteu amb ou" is three words */
+    .parade-item:last-child & {
+      font-size: min(16vw, 21svh);
+    }
+
+    + p {
+      margin-top: 1.25rem;
+    }
+  }
+
+  .parade-pizza {
+    width: var(--pizza);
+  }
+
+  .parade-ground {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--ground);
+    background: var(--color-wine-800);
+  }
+
+  .parade-outro {
+    padding-inline: 10vw;
+  }
+
+  @variant scroll-motion {
+    .parade-track {
+      height: 500lvh;
+      view-timeline: --parade block;
+    }
+
+    .parade-stage {
+      position: sticky;
+      top: 0;
+      height: 100lvh;
+    }
+
+    .parade-row {
+      width: max-content;
+      height: 100lvh;
+      padding-bottom: calc(var(--ground) + 100lvh - 100svh);
+      overflow: visible;
+      animation: row-passes linear both;
+      animation-timeline: --parade;
+      animation-range: contain;
+    }
+
+    .parade-ground {
+      height: calc(var(--ground) + 100lvh - 100svh);
+    }
+
+    .parade-pizza {
+      animation: pizza-rolls linear both;
+      animation-timeline: --parade;
+      animation-range: contain;
+    }
+  }
+}
+
+@keyframes row-passes {
+  to {
+    transform: translateX(calc(100vw - 100%));
+  }
+}
+
+@keyframes pizza-rolls {
+  from {
+    rotate: 620deg;
+  }
+  to {
+    rotate: -620deg;
+  }
+}

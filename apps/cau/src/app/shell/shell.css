@@ -1,0 +1,271 @@
+@layer components {
+  .skip-link {
+    position: fixed;
+    inset: 0.5rem auto auto 0.5rem;
+    z-index: 60;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-gold);
+    color: var(--color-wine-950);
+    font-weight: 700;
+
+    &:not(:focus) {
+      translate: 0 -200%;
+    }
+  }
+
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 4.25rem;
+    padding-inline: 1.25rem;
+    background: var(--color-wine-950);
+
+    @media (width >= 48rem) {
+      gap: 1.5rem;
+      padding-inline: 2rem;
+    }
+
+    /* Over the street the wall shows through, then it closes up */
+    @variant scroll-motion {
+      animation: header-closes linear both;
+      animation-timeline: scroll();
+      animation-range: 0 60svh;
+    }
+  }
+
+  /* The round logo: burgundy, with a gold ring and blackletter */
+  .seal {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-wine-800);
+    box-shadow: inset 0 0 0 2px var(--color-wine-800), inset 0 0 0 3.5px var(--color-gold);
+    color: var(--color-gold);
+    font: 700 1.25rem/0.72 var(--font-display);
+    text-align: center;
+    transition: rotate 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+
+    small {
+      display: block;
+      font-size: 0.8rem;
+    }
+
+    &:hover {
+      rotate: -14deg;
+    }
+  }
+
+  .action-link {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.375rem;
+    overflow: hidden;
+    border-radius: 0.25rem;
+    font-weight: 700;
+    transition: color 0.25s, scale 0.15s;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      scale: 1 0;
+      transform-origin: bottom;
+      transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    &:hover::before {
+      scale: 1 1;
+    }
+
+    &:active {
+      scale: 0.97;
+    }
+  }
+
+  .mobile-nav {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 6rem 1.5rem;
+    background: var(--color-wine-800);
+    color: var(--color-cream);
+    transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), display 0.35s allow-discrete, overlay 0.35s allow-discrete;
+
+    &:not(:popover-open) {
+      translate: 0 -100%;
+    }
+
+    @starting-style {
+      &:popover-open {
+        translate: 0 -100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .bottom-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: calc(3.75rem + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--color-wine-800);
+
+    @media (width >= 48rem) {
+      display: none;
+    }
+  }
+
+  .site-footer {
+    overflow: clip;
+    background: var(--color-wine-950);
+
+    @media (width < 48rem) {
+      padding-bottom: 3.75rem;
+    }
+  }
+
+  .footer-name {
+    height: 0.66em;
+    color: var(--color-wine-800);
+    font: 700 min(38vw, 34rem) / 0.8 var(--font-display);
+    text-align: center;
+    white-space: nowrap;
+
+    @variant scroll-motion {
+      animation: name-rises linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+
+  .town-map {
+    position: relative;
+    display: block;
+    overflow: clip;
+    background: #3a0a10;
+  }
+
+  .town-map-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    @variant scroll-motion {
+      animation: map-lands linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 62%;
+    }
+  }
+
+  .town-map-pin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    justify-items: center;
+    translate: -50% -100%;
+    transition: translate 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+
+    &::after {
+      content: "";
+      width: 4px;
+      height: 1.75rem;
+      background: var(--color-cream);
+    }
+
+    .town-map:hover & {
+      translate: -50% -112%;
+    }
+  }
+
+  .town-map-pin-seal {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-cream);
+    color: var(--color-wine-800);
+    font: 700 2rem/1 var(--font-display);
+  }
+}
+
+@keyframes header-closes {
+  from {
+    background: transparent;
+  }
+}
+
+@keyframes name-rises {
+  from {
+    translate: 0 70%;
+  }
+}
+
+@keyframes map-lands {
+  from {
+    scale: 1.7;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+/* Page not found: the den in the dark, with someone inside */
+@layer components {
+  .den {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 11rem;
+    height: 14rem;
+    border: 1.5rem solid #84665f;
+    border-bottom: 0;
+    border-radius: 7rem 7rem 0 0;
+    background: #080203;
+  }
+
+  .den-eye {
+    width: 1.1rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--color-gold);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: blink 4.5s infinite;
+    }
+  }
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    scale: 1 1;
+  }
+  95% {
+    scale: 1 0.05;
+  }
+}

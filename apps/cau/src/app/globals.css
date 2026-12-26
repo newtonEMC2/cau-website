@@ -1,1 +1,116 @@
 @import "tailwindcss";
+@import "./shell/shell.css";
+@import "../shared/ui/pizza/pizza.css";
+@import "../shared/ui/pizza/box.css";
+@import "../home/ui/home-page/sections/door.css";
+@import "../home/ui/home-page/sections/builder.css";
+@import "../home/ui/home-page/sections/parade.css";
+@import "../home/ui/home-page/sections/menu.css";
+@import "../home/ui/home-page/sections/day.css";
+@import "../home/ui/home-page/sections/takeaway.css";
+
+/* Every scroll animation lives behind this. Browsers without them, people who prefer less motion and phones held
+   sideways, too short for a pinned scene, get the finished scenes laid out one after another. */
+@custom-variant scroll-motion {
+  @media (prefers-reduced-motion: no-preference) and (height >= 30rem) {
+    @supports (animation-timeline: view()) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  /* The restaurant: burgundy and gold from the logo, red from the walls */
+  --color-wine-950: #1a090b;
+  --color-wine-900: #2f080c;
+  --color-wine-800: #5b0f17;
+  --color-gold: #f0b541;
+  --color-ember: #d8402a;
+  --color-cream: #fbeedb;
+  --color-basil: #7fae4a;
+
+  /* The pizza box, shared with the design of their digital menu */
+  --color-kraft: #d2ab7e;
+  --color-kraft-deep: #a87b4f;
+  --color-kraft-pale: #f6e7cc;
+  --color-carton-ink: #2a1a0e;
+  --color-tomato: #9c1f18;
+
+  --font-display: var(--font-grenze), "UnifrakturCook", serif;
+  --font-sans: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    /* The left edge of the centred container (max-w-7xl), for scenes that position things themselves */
+    --edge: max(1.25rem, calc(50vw - 38.75rem));
+    background: var(--color-wine-950);
+    color: var(--color-cream);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (width >= 40rem) {
+    html {
+      --edge: max(2rem, calc(50vw - 38rem));
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  .bg-cream :focus-visible,
+  .kraft :focus-visible {
+    outline-color: var(--color-wine-800);
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-wine-950);
+  }
+}
+
+@layer components {
+  .display-xl,
+  .display-lg {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 0.88;
+    text-wrap: balance;
+  }
+
+  .display-xl {
+    font-size: clamp(4rem, 13vw, 11rem);
+  }
+
+  .display-lg {
+    font-size: clamp(3.25rem, 8vw, 6.5rem);
+  }
+
+  .kraft {
+    color: var(--color-carton-ink);
+    background: var(--color-kraft) repeating-linear-gradient(90deg, transparent 0 7px, rgb(42 26 14 / 0.035) 7px 8px);
+  }
+
+  .reveal {
+    @variant scroll-motion {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 5rem;
+  }
+}
